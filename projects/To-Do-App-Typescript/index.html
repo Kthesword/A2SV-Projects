@@ -2,18 +2,75 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TypeScript Todo App</title>
-  <link rel="stylesheet" href="./style.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskPro - TypeScript Todo App</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Todo List</h1>
-    <div class="input-container">
-      <input type="text" id="taskInput" placeholder="Enter a task"/>
-      <button id="addBtn">Add Task</button>
+  <!-- Background -->
+  <div class="bg-mesh"></div>
+
+  <!-- Glass Navbar -->
+  <nav class="glass-nav">
+    <div class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
+        <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/>
+      </svg>
+      <span>TaskPro</span>
     </div>
-    <ul id="taskList"></ul>
+    <div class="nav-badge" id="navBadge">0 tasks</div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="hero">
+      <h1>Stay On Track</h1>
+      <p>Built with TypeScript for type-safe task management</p>
+    </div>
+
+    <!-- Input Card -->
+    <div class="glass-card input-card">
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off" />
+        <button id="addBtn" class="btn-add">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <button class="filter active" data-f="all">All</button>
+      <button class="filter" data-f="active">Active</button>
+      <button class="filter" data-f="done">Done</button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList" class="task-list"></ul>
+
+    <!-- Empty -->
+    <div id="empty" class="empty-msg">
+      <p>No tasks yet. Add one above!</p>
+    </div>
+  </main>
+
+  <!-- Chatbot -->
+  <button id="chatBtn" class="fab-chat" title="AI Help">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  </button>
+  <div id="chatBox" class="chat-box" style="display:none;">
+    <div class="chat-head">
+      <span>TaskPro AI</span>
+      <button id="chatX">&times;</button>
+    </div>
+    <div id="chatLog" class="chat-log"></div>
+    <div class="chat-foot">
+      <input id="chatIn" type="text" placeholder="Ask me anything..." autocomplete="off" />
+      <button id="chatGo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
   </div>
 
   <script src="./dist/app.js"></script>

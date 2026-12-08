@@ -1,230 +1,128 @@
-<script type="text/javascript">
-        var gk_isXlsx = false;
-        var gk_xlsxFileLookup = {};
-        var gk_fileData = {};
-        function filledCell(cell) {
-          return cell !== '' && cell != null;
-        }
-        function loadFileData(filename) {
-        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
-            try {
-                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
-                var firstSheetName = workbook.SheetNames[0];
-                var worksheet = workbook.Sheets[firstSheetName];
-
-                // Convert sheet to JSON to filter blank rows
-                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
-                // Filter out blank rows (rows where all cells are empty, null, or undefined)
-                var filteredData = jsonData.filter(row => row.some(filledCell));
-
-                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
-                var headerRowIndex = filteredData.findIndex((row, index) =>
-                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
-                );
-                // Fallback
-                if (headerRowIndex === -1 || headerRowIndex > 25) {
-                  headerRowIndex = 0;
-                }
-
-                // Convert filtered JSON back to CSV
-                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
-                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
-                return csv;
-            } catch (e) {
-                console.error(e);
-                return "";
-            }
-        }
-        return gk_fileData[filename] || "";
-        }
-</script>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo List Application</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 0 20px;
-            background-color: #f5f5f5;
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-        .todo-container {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-        .input-section {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        #taskInput {
-            flex: 1;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-        }
-        button {
-            padding: 10px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        #addTaskBtn {
-            background-color: #28a745;
-            color: white;
-        }
-        #addTaskBtn:hover {
-            background-color: #218838;
-        }
-        .task-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-        }
-        .task-item:last-child {
-            border-bottom: none;
-        }
-        .task-text {
-            flex: 1;
-            font-size: 16px;
-        }
-        .task-text.completed {
-            text-decoration: line-through;
-            color: #888;
-        }
-        .edit-btn {
-            background-color: #007bff;
-            color: white;
-            margin-right: 5px;
-        }
-        .edit-btn:hover {
-            background-color: #0056b3;
-        }
-        .delete-btn {
-            background-color: #dc3545;
-            color: white;
-        }
-        .delete-btn:hover {
-            background-color: #c82333;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow - Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>Todo List</h1>
-    <div class="todo-container">
-        <div class="input-section">
-            <input type="text" id="taskInput" placeholder="Enter a new task">
-            <button id="addTaskBtn">Add Task</button>
-        </div>
-        <div id="taskList"></div>
+  <!-- Animated Background -->
+  <div class="bg-gradient"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Glass Navbar -->
+  <nav class="glass-navbar">
+    <div class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#navGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <defs><linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+      </svg>
+      <span>TaskFlow</span>
+    </div>
+    <div class="nav-stats">
+      <span class="stat-badge" id="totalCount">0 tasks</span>
+      <span class="stat-badge stat-done" id="doneCount">0 done</span>
+    </div>
+  </nav>
+
+  <!-- Main App -->
+  <main class="app-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <h1 class="hero-title">Organize Your Day</h1>
+      <p class="hero-subtitle">A smart task manager built with vanilla JavaScript</p>
     </div>
 
-    <script>
-        // Task array to store todos
-        let tasks = [];
+    <!-- Add Task Card -->
+    <div class="glass-card add-task-card">
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="What needs to be done?" autocomplete="off" />
+        <button id="addBtn" class="btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add
+        </button>
+      </div>
+      <div class="task-options">
+        <select id="categorySelect">
+          <option value="general">General</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="study">Study</option>
+          <option value="health">Health</option>
+        </select>
+        <select id="prioritySelect">
+          <option value="medium">Medium Priority</option>
+          <option value="high">High Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+      </div>
+    </div>
 
-        // DOM elements
-        const taskInput = document.getElementById('taskInput');
-        const addTaskBtn = document.getElementById('addTaskBtn');
-        const taskList = document.getElementById('taskList');
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="active">Active</button>
+      <button class="filter-chip" data-filter="completed">Completed</button>
+      <span class="filter-divider"></span>
+      <button class="filter-chip" data-filter="high">
+        <span class="priority-dot high"></span>High
+      </button>
+      <button class="filter-chip" data-filter="work">Work</button>
+      <button class="filter-chip" data-filter="study">Study</button>
+    </div>
 
-        // Load tasks from localStorage on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTasks = localStorage.getItem('tasks');
-            if (savedTasks) {
-                tasks = JSON.parse(savedTasks);
-                renderTasks();
-            }
-        });
+    <!-- Task List -->
+    <div id="taskList" class="task-list"></div>
 
-        // Add task event listener
-        addTaskBtn.addEventListener('click', addTask);
-        taskInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') addTask();
-        });
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+      </svg>
+      <h3>No tasks yet</h3>
+      <p>Add your first task to get started!</p>
+    </div>
 
-        // Add task function
-        function addTask() {
-            const taskText = taskInput.value.trim();
-            if (taskText === '') {
-                alert('Please enter a task!');
-                return;
-            }
+    <!-- Clear Completed -->
+    <button id="clearCompleted" class="btn-clear" style="display:none;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+      Clear Completed
+    </button>
+  </main>
 
-            const task = {
-                id: Date.now(),
-                text: taskText,
-                completed: false
-            };
+  <!-- AI Chatbot -->
+  <button id="chatToggle" class="chat-toggle pulse-btn" title="AI Assistant">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+  </button>
 
-            tasks.push(task);
-            saveTasks();
-            renderTasks();
-            taskInput.value = '';
-        }
+  <div id="chatWindow" class="chat-window glass-chat" style="display:none;">
+    <div class="chat-header glass-chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </div>
+        <div>
+          <strong>TaskFlow AI</strong>
+          <span class="chat-status">Online</span>
+        </div>
+      </div>
+      <button id="chatClose" class="chat-close">&times;</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-suggested" id="chatSuggested"></div>
+    <div class="chat-input-area glass-chat-input">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." autocomplete="off" />
+      <button id="chatSend" class="chat-send-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
 
-        // Edit task function
-        function editTask(id) {
-            const task = tasks.find(t => t.id === id);
-            const newText = prompt('Edit task:', task.text);
-            if (newText !== null && newText.trim() !== '') {
-                task.text = newText.trim();
-                saveTasks();
-                renderTasks();
-            }
-        }
-
-        // Delete task function
-        function deleteTask(id) {
-            tasks = tasks.filter(t => t.id !== id);
-            saveTasks();
-            renderTasks();
-        }
-
-        // Toggle task completion
-        function toggleTask(id) {
-            const task = tasks.find(t => t.id === id);
-            task.completed = !task.completed;
-            saveTasks();
-            renderTasks();
-        }
-
-        // Save tasks to localStorage
-        function saveTasks() {
-            localStorage.setItem('tasks', JSON.stringify(tasks));
-        }
-
-        // Render tasks
-        function renderTasks() {
-            taskList.innerHTML = '';
-            tasks.forEach(task => {
-                const taskItem = document.createElement('div');
-                taskItem.className = 'task-item';
-                taskItem.innerHTML = `
-                    <span class="task-text ${task.completed ? 'completed' : ''}" onclick="toggleTask(${task.id})">${task.text}</span>
-                    <div>
-                        <button class="edit-btn" onclick="editTask(${task.id})">Edit</button>
-                        <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
-                    </div>
-                `;
-                taskList.appendChild(taskItem);
-            });
-        }
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
