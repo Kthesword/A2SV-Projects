@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A2SV Projects — Web Dev Portfolio</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--royal:#6366f1;--violet:#8b5cf6;--fuchsia:#d946ef;--sky:#38bdf8;--dark:#08081a;--glass:rgba(12,12,32,.6);--glass-border:rgba(99,102,241,.18);--text:#e2e8f0;--muted:#94a3b8;--radius:16px;--font:'Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth}body{font-family:var(--font);background:var(--dark);color:var(--text);overflow-x:hidden;line-height:1.6}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg::before{content:'';position:absolute;width:140%;height:140%;top:-20%;left:-20%;background:radial-gradient(ellipse at 25% 45%,rgba(99,102,241,.1) 0%,transparent 50%),radial-gradient(ellipse at 75% 30%,rgba(217,70,239,.07) 0%,transparent 50%),radial-gradient(ellipse at 50% 70%,rgba(56,189,248,.06) 0%,transparent 50%);animation:d 20s ease-in-out infinite}
+@keyframes d{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5%,-1.5%)}}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.12;z-index:0}
+.o1{width:380px;height:380px;background:var(--royal);top:8%;right:15%;animation:a1 18s ease-in-out infinite}
+.o2{width:320px;height:320px;background:var(--fuchsia);bottom:18%;left:8%;animation:a2 22s ease-in-out infinite}
+.o3{width:260px;height:260px;background:var(--sky);top:50%;left:45%;animation:a3 25s ease-in-out infinite}
+@keyframes a1{0%,100%{transform:translate(0,0)}50%{transform:translate(-35px,25px)}}
+@keyframes a2{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-35px)}}
+@keyframes a3{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,35px)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(8,8,26,.78);border-bottom:1px solid var(--glass-border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.15rem;font-weight:700;background:linear-gradient(135deg,var(--royal),var(--fuchsia));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-r{display:flex;gap:1.2rem;align-items:center}
+.nav-r a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .3s}
+.nav-r a:hover{color:var(--royal)}
+.nav-cta{background:linear-gradient(135deg,var(--royal),var(--violet));color:#fff;padding:.45rem 1.1rem;border-radius:8px;font-weight:600;font-size:.85rem}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);padding:.35rem .9rem;border-radius:50px;font-size:.78rem;color:var(--sky);margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 20%,var(--royal) 50%,var(--fuchsia) 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:580px;margin-bottom:2rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-p{background:linear-gradient(135deg,var(--royal),var(--violet));color:#fff;padding:.7rem 1.8rem;border-radius:10px;text-decoration:none;font-weight:700;transition:all .3s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(99,102,241,.3)}
+.btn-s{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);color:#fff;padding:.7rem 1.8rem;border-radius:10px;text-decoration:none;font-weight:600;transition:all .3s}
+.btn-s:hover{border-color:var(--royal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;max-width:650px;margin:3rem auto 0;width:100%}
+.st{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.1rem;text-align:center;transition:all .3s}
+.st:hover{border-color:var(--royal);transform:translateY(-3px)}
+.sv{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--royal),var(--fuchsia));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:.25rem}
+.sec{position:relative;z-index:1;padding:5rem 2rem}
+.sec-t{text-align:center;margin-bottom:3rem}
+.sec-t h2{font-size:1.9rem;font-weight:700;background:linear-gradient(135deg,#fff,var(--royal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+.sec-t p{color:var(--muted);max-width:480px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem;max-width:1050px;margin:0 auto}
+.card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.6rem;transition:all .4s}
+.card:hover{border-color:var(--royal);transform:translateY(-4px);box-shadow:0 8px 35px rgba(99,102,241,.08)}
+.card .ic{font-size:1.8rem;margin-bottom:.7rem}
+.card h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.card p{font-size:.82rem;color:var(--muted);line-height:1.5}
+.card .tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.card .tag{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.15);padding:.2rem .5rem;border-radius:6px;font-size:.68rem;color:var(--sky)}
+.footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-top:1px solid var(--glass-border)}
+.footer p{font-size:.78rem;color:var(--muted);opacity:.5}
+
+.chat-tog{position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--fuchsia));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 25px rgba(99,102,241,.3);transition:all .3s}
+.chat-tog:hover{transform:scale(1.08)}
+.chat-tog svg{width:24px;height:24px;fill:#fff}
+.chat-p{position:fixed;bottom:5rem;right:1.5rem;z-index:200;width:360px;max-height:500px;background:rgba(8,8,26,.92);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.5)}
+.chat-p.open{display:flex}
+.chat-h{padding:.9rem 1.1rem;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;gap:.5rem}
+.chat-h .dot{width:7px;height:7px;background:var(--royal);border-radius:50%;animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-h span{font-weight:700;font-size:.9rem;color:var(--royal)}
+.chat-m{flex:1;overflow-y:auto;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.7rem;min-height:260px}
+.msg{max-width:85%;padding:.6rem .9rem;border-radius:13px;font-size:.82rem;line-height:1.5;animation:mi .3s ease}
+@keyframes mi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.18);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:linear-gradient(135deg,var(--royal),var(--fuchsia));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sug{padding:.4rem 1rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.sug button{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.12);color:var(--muted);padding:.3rem .6rem;border-radius:18px;font-size:.7rem;cursor:pointer;transition:all .3s}
+.sug button:hover{background:rgba(99,102,241,.2);border-color:var(--royal);color:#fff}
+.chat-in{padding:.7rem .9rem;border-top:1px solid var(--glass-border);display:flex;gap:.4rem}
+.chat-in input{flex:1;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.12);border-radius:9px;padding:.5rem .7rem;color:#fff;font-size:.82rem;outline:none}
+.chat-in input::placeholder{color:rgba(148,163,184,.5)}
+.chat-in input:focus{border-color:var(--royal)}
+.chat-in button{background:linear-gradient(135deg,var(--royal),var(--fuchsia));border:none;border-radius:9px;padding:.5rem .7rem;cursor:pointer}
+.chat-in button svg{width:16px;height:16px;fill:#fff}
+@media(max-width:768px){.nav-r{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.chat-p{width:calc(100% - 2rem);right:1rem;left:1rem}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<nav>
+  <div class="logo">A2SV Projects</div>
+  <div class="nav-r">
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="https://github.com/Kthesword/A2SV-Projects" class="nav-cta">GitHub ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge">🚀 A2SV @ ASTU — Web Development Track</div>
+  <h1>A2SV Projects Collection</h1>
+  <p>Four progressive web development projects built during the A2SV (Africa to Silicon Valley) program — from vanilla JavaScript through TypeScript to React.</p>
+  <div class="btns">
+    <a href="https://github.com/Kthesword/A2SV-Projects" class="btn-p">View All Projects</a>
+    <a href="#projects" class="btn-s">Explore</a>
+  </div>
+  <div class="stats">
+    <div class="st"><div class="sv">4</div><div class="sl">Projects</div></div>
+    <div class="st"><div class="sv">JS → TS</div><div class="sl">Progression</div></div>
+    <div class="st"><div class="sv">React</div><div class="sl">Framework</div></div>
+    <div class="st"><div class="sv">A2SV</div><div class="sl">Program</div></div>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <div class="sec-t"><h2>The Projects</h2><p>Progressive web development — vanilla JS to React</p></div>
+  <div class="grid">
+    <div class="card">
+      <div class="ic">📝</div>
+      <h3>To-Do List (JavaScript)</h3>
+      <p>Classic task manager built with vanilla JS. CRUD operations, DOM manipulation, localStorage persistence, and clean UI without any framework.</p>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">localStorage</span><span class="tag">DOM</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">✅</div>
+      <h3>To-Do App (TypeScript)</h3>
+      <p>Same concept, rebuilt with TypeScript for type safety. Interfaces, enums, strict typing, and compile-time error catching for more robust code.</p>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">Type Safety</span><span class="tag">Interfaces</span><span class="tag">Enums</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">⚛️</div>
+      <h3>Todo App (React)</h3>
+      <p>Component-based architecture with React. State management with hooks, props, conditional rendering, and modern React patterns.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">Hooks</span><span class="tag">Components</span><span class="tag">JSX</span></div>
+    </div>
+    <div class="card">
+      <div class="ic">📋</div>
+      <h3>Contact Form (React)</h3>
+      <p>Form handling in React — controlled components, validation, state management for form inputs, and user feedback patterns.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">Forms</span><span class="tag">Validation</span><span class="tag">Controlled</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="sec-t"><h2>Learning Journey</h2><p>Skills built through the A2SV program</p></div>
+  <div class="grid">
+    <div class="card"><div class="ic">🏗️</div><h3>DOM Fundamentals</h3><p>Start with vanilla JS — understand how the browser renders pages and how to manipulate the DOM directly.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Type Safety</h3><p>Add TypeScript — catch bugs at compile time, write clearer APIs with interfaces, and scale code confidently.</p></div>
+    <div class="card"><div class="ic">⚙️</div><h3>Component Architecture</h3><p>Think in React — break UIs into reusable components, manage state with hooks, and compose complex interfaces.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>Form Handling</h3><p>Master user input — controlled components, validation patterns, error states, and responsive form design.</p></div>
+  </div>
+</section>
+
+<div class="footer"><p>A2SV Projects — Built by Kthesword during A2SV @ ASTU</p></div>
+
+<button class="chat-tog" onclick="toggleChat()"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></button>
+<div class="chat-p" id="cp">
+  <div class="chat-h"><span class="dot"></span><span>A2SV Assistant</span></div>
+  <div class="chat-m" id="cm"><div class="msg bot">Hey! Ask me about the A2SV projects, the learning progression, or any of the four apps!</div></div>
+  <div class="sug">
+    <button onclick="askQ(this)">What is A2SV?</button>
+    <button onclick="askQ(this)">The projects?</button>
+    <button onclick="askQ(this)">JS vs TS vs React?</button>
+    <button onclick="askQ(this)">Who built this?</button>
+  </div>
+  <div class="chat-in"><input type="text" id="ci" placeholder="Ask about A2SV projects..." onkeypress="if(event.key==='Enter')send()"/><button onclick="send()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button></div>
+</div>
+<script>
+const KB=[
+{k:["what","a2sv","about","program","africa"],a:"A2SV (Africa to Silicon Valley) is a program training African software engineers. This repo contains projects built during the web development track at ASTU (Adama Science and Technology University). The projects progress from vanilla JS through TypeScript to React."},
+{k:["project","all","four","list","collection"],a:"Four projects: 1) To-Do List (vanilla JavaScript) — DOM manipulation + localStorage, 2) To-Do App (TypeScript) — same concept with type safety, 3) Todo App (React) — component-based with hooks, 4) Contact Form (React) — form handling and validation."},
+{k:["javascript","vanilla","todo list","first","js"],a:"The To-Do List in vanilla JavaScript was the first project. It demonstrates DOM manipulation (createElement, appendChild, event listeners), localStorage for persistence, and CRUD operations — all without any framework."},
+{k:["typescript","type","ts","second"],a:"The TypeScript To-Do App rebuilds the task manager with type safety. It introduces interfaces for data models, enums for task status, strict typing for function parameters, and compile-time error catching."},
+{k:["react","component","hook","third"],a:"The React Todo App uses component architecture — breaking the UI into reusable components, managing state with useState/useEffect hooks, handling props, conditional rendering, and following modern React patterns."},
+{k:["form","contact","validation","fourth"],a:"The Contact Form React project focuses on form handling — controlled components (inputs bound to state), form validation logic, error messages, and user feedback patterns in React."},
+{k:["progress","journey","learn","path"],a:"The learning path: Vanilla JS (DOM fundamentals) → TypeScript (type safety, interfaces) → React (component architecture, hooks) → React Forms (controlled components, validation). Each project builds on skills from the previous one."},
+{k:["compare","difference","vs","javascript","typescript"],a:"JS: flexible, quick to write, runtime errors. TS: adds type checking, interfaces, enums — catches bugs before running. React: component-based, declarative UI, virtual DOM, state management. Each step adds more structure and tooling."},
+{k:["developer","who","kthesword","creator","built"],a:"Built by Kthesword (Kalid), a junior fullstack developer and A2SV trainee at ASTU. These projects showcase the progression from frontend fundamentals to modern React development."},
+{k:["tech","stack","technology"],a:"Technologies across all projects: HTML5, CSS3, JavaScript (ES6+), TypeScript, React, JSX, CSS Modules, localStorage API, DOM API, Node.js tooling, and Git/GitHub for version control."}
+];
+function findA(q){const l=q.toLowerCase();let b=null,bs=0;for(const e of KB){let s=0;for(const k of e.k)if(l.includes(k))s+=k.length;if(s>bs){bs=s;b=e}}return b&&bs>2?b.a:"I'm not sure about that. Try asking about A2SV, the four projects, the JS→TS→React progression, or the technologies used!"}
+function toggleChat(){document.getElementById('cp').classList.toggle('open')}
+function addM(t,c){const d=document.getElementById('cm'),m=document.createElement('div');m.className='msg '+c;m.textContent=t;d.appendChild(m);d.scrollTop=d.scrollHeight}
+function send(){const i=document.getElementById('ci'),q=i.value.trim();if(!q)return;addM(q,'user');i.value='';setTimeout(()=>addM(findA(q),'bot'),350)}
+function askQ(b){addM(b.textContent,'user');setTimeout(()=>addM(findA(b.textContent),'bot'),350)}
+</script>
+</body>
+</html>
